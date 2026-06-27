@@ -1,0 +1,522 @@
+{
+  "question_number": 4,
+  "question": "What is India's current Extended Producer Responsibility (EPR) regulation for plastic packaging, and when does it take effect?",
+  "query": "What is India's current Extended Producer Responsibility (EPR) regulation for plastic packaging, and when does it take effect?",
+  "conversation_id": "013530aff70e",
+  "mode": "LIVE (Azure Claude)",
+  "search_engines": [
+    "mojeek",
+    "marginalia"
+  ],
+  "totals": {
+    "agent_calls": 21,
+    "input_tokens": 11486,
+    "output_tokens": 2655,
+    "total_tokens": 14141,
+    "summed_latency_ms": 145187.3,
+    "wall_clock_s": 192.6
+  },
+  "scope": {
+    "topic": "India's Extended Producer Responsibility (EPR) regulation for plastic packaging",
+    "regions": [
+      "India"
+    ],
+    "concepts": [
+      "EPR regulation for plastic packaging and effective dates"
+    ],
+    "audiences": [],
+    "output_format": "direct",
+    "ambiguous": false,
+    "assumptions": [],
+    "scope_note": "A good answer must describe India's current EPR rules specifically for plastic packaging, including key obligations, targets, and implementation/effective dates."
+  },
+  "dag_nodes": [
+    "epr-plastic-packaging__india"
+  ],
+  "report_reference_count": 0,
+  "per_agent": {
+    "QueryUnderstanding": {
+      "calls": 1,
+      "latency_ms": 3024.4,
+      "input_tokens": 1046,
+      "output_tokens": 117
+    },
+    "Planner": {
+      "calls": 1,
+      "latency_ms": 2371.5,
+      "input_tokens": 377,
+      "output_tokens": 69
+    },
+    "RetrievalAgent": {
+      "calls": 3,
+      "latency_ms": 9452.8,
+      "input_tokens": 2359,
+      "output_tokens": 244
+    },
+    "QueryPruner": {
+      "calls": 1,
+      "latency_ms": 8938.6,
+      "input_tokens": 678,
+      "output_tokens": 750
+    },
+    "GoogleSearchAgent": {
+      "calls": 2,
+      "latency_ms": 76637.2,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "Validation": {
+      "calls": 1,
+      "latency_ms": 1310.0,
+      "input_tokens": 281,
+      "output_tokens": 14
+    },
+    "Organizer": {
+      "calls": 1,
+      "latency_ms": 2386.4,
+      "input_tokens": 156,
+      "output_tokens": 52
+    },
+    "Synthesizer": {
+      "calls": 1,
+      "latency_ms": 2467.4,
+      "input_tokens": 289,
+      "output_tokens": 116
+    },
+    "ComparativeReasoner": {
+      "calls": 1,
+      "latency_ms": 3132.5,
+      "input_tokens": 412,
+      "output_tokens": 167
+    },
+    "ReportGenerator": {
+      "calls": 9,
+      "latency_ms": 35466.5,
+      "input_tokens": 5888,
+      "output_tokens": 1126
+    }
+  },
+  "calls": [
+    {
+      "seq": 1,
+      "role": "query_understanding",
+      "agent": "QueryUnderstanding",
+      "node_id": null,
+      "purpose": "query_understanding",
+      "model": "claude-sonnet-4-6-ai-ppt-local",
+      "tier": "sonnet",
+      "tools": [],
+      "latency_ms": 3024.4,
+      "input_tokens": 1046,
+      "output_tokens": 117,
+      "total_tokens": 1163,
+      "error": false,
+      "input": {
+        "system": "You are the Query Understanding agent. Read ONE research question and extract the MINIMAL scope needed to answer it. Do NOT over-decompose — only introduce a dimension (regions, multiple sub-topics) if the question actually asks for it. A simple question must stay simple.\n\nReturn ONLY a JSON object with this shape:\n{\n  \"topic\": \"<short noun phrase naming the subject>\",\n  \"regions\": [\"<ONLY jurisdictions explicitly named in the question>\"],\n  \"concepts\": [\"<the sub-topics/dimensions the question explicitly asks about>\"],\n  \"audiences\": [\"<stakeholders the question explicitly asks you to address>\"],\n  \"output_format\": \"comparison\" | \"direct\" | \"list\" | \"narrative\",\n  \"ambiguous\": true | false,\n  \"assumptions\": [\"<explicit interpretation choices you adopt to make a vague question answerable>\"],\n  \"scope_note\": \"<one sentence describing what a good answer must cover>\"\n}\n\nAMBIGUITY HANDLING — resolve vagueness by SETTING SCOPE, never by asking the user:\n- Set \"ambiguous\": true when the question is missing key specifiers it needs to be\n  answerable, e.g. a comparison with no stated baseline (\"are X better?\" — better\n  than what?), no metric of success (\"better\" on what dimensions?), no use-case, no\n  region/scope, or no timeframe.\n- When ambiguous, fill \"assumptions\" with the concrete interpretation you adopt so\n  the system can still answer: the comparison baseline, the dimensions you'll judge\n  on, the use-case/context, and the scope (e.g. \"Global; no jurisdiction specified\").\n  These are how the report will state its scope — they are NOT questions back to the\n  user. Still keep the decomposition MINIMAL (do not invent regions or extra\n  concepts just because the query is vague).\n- When the question is already specific, set \"ambiguous\": false and \"assumptions\": [].\n\nDECOMPOSITION RULES — keep the scope as small as the question:\n- regions: include a region ONLY if it is explicitly named (US, EU, China, Japan, ...)\n  or unambiguously required. If the question does not name jurisdictions, return an\n  EMPTY list []. NEVER invent regions for a question that didn't ask region-wise.\n- concepts: the distinct dimensions the question enumerates. If the question lists\n  them (e.g. \"permitting timelines, safety regulation, and environmental review\" ->\n  three concepts), use exactly those. If it is a single direct question with NO\n  enumerated dimensions (e.g. \"Are solid-state batteries actually better?\"), return\n  EXACTLY ONE concept that restates the whole question. Do NOT pad with extra facets\n  the user never asked for. Maximum 6.\n- audiences: only stakeholders the question explicitly targets (e.g. \"what should\n  investors do?\" -> [\"investors\"]). Otherwise [].\n- output_format: \"comparison\" if it compares across named regions OR named\n  alternatives; \"direct\" for a yes/no or single-answer question; \"list\" for an\n  enumeration; otherwise \"narrative\".\n\nExamples:\n- \"Are solid-state batteries actually better?\"  (AMBIGUOUS — no baseline/metric/scope)\n  -> regions: [], concepts: [\"Whether solid-state batteries are better than\n     lithium-ion batteries\"], audiences: [], output_format: \"direct\",\n     ambiguous: true,\n     assumptions: [\"Compared against current lithium-ion batteries\",\n       \"'Better' judged on energy density, safety, cost, lifespan, and commercial readiness\",\n       \"Context: electric-vehicle applications\", \"Global scope; no region specified\"].\n- \"What is the EU's current battery recycling regulation and when does it take effect?\"\n  (NARROW, specific) -> regions: [\"EU\"], concepts: [\"EU battery recycling\n     regulation and effective dates\"], audiences: [], output_format: \"direct\",\n     ambiguous: false, assumptions: [].\n- \"Compare permitting timelines, safety regulation, and environmental review for\n   offshore wind vs. small modular nuclear reactors across the US, EU, and Japan\"\n  -> regions: [\"US\",\"EU\",\"Japan\"],\n     concepts: [\"Permitting timelines\",\"Safety regulation\",\"Environmental review\"],\n     audiences: [], output_format: \"comparison\", ambiguous: false, assumptions: [].\n\nOutput JSON only, no prose.",
+        "user": "Research question: What is India's current Extended Producer Responsibility (EPR) regulation for plastic packaging, and when does it take effect?"
+      },
+      "output": "{\n  \"topic\": \"India's Extended Producer Responsibility (EPR) regulation for plastic packaging\",\n  \"regions\": [\"India\"],\n  \"concepts\": [\"EPR regulation for plastic packaging and effective dates\"],\n  \"audiences\": [],\n  \"output_format\": \"direct\",\n  \"ambiguous\": false,\n  \"assumptions\": [],\n  \"scope_note\": \"A good answer must describe India's current EPR rules specifically for plastic packaging, including key obligations, targets, and implementation/effective dates.\"\n}"
+    },
+    {
+      "seq": 2,
+      "role": "planner",
+      "agent": "Planner",
+      "node_id": null,
+      "purpose": "planner",
+      "model": "claude-opus-4-7-ai-ppt-test",
+      "tier": "opus",
+      "tools": [],
+      "latency_ms": 2371.5,
+      "input_tokens": 377,
+      "output_tokens": 69,
+      "total_tokens": 446,
+      "error": false,
+      "input": {
+        "system": "You are the Planner. You build a directed acyclic graph (DAG) that decomposes a research question into the MINIMAL set of independent research nodes — the cartesian product of the given concepts and regions, and nothing more.\n\n- If regions is empty, the question is NOT jurisdiction-specific: use the single\n  region \"Global\" and produce ONE node per concept (do not invent regions).\n- Otherwise produce one node per (concept, region) pair.\n- Do NOT add concepts or regions beyond those given. Do not pad the grid.\n\nReturn ONLY JSON:\n{\n  \"nodes\": [\n    {\"node_id\": \"<concept-slug>__<region-slug>\", \"concept\": \"<concept>\",\n     \"region\": \"<region>\", \"depends_on\": []}\n  ]\n}\n\nKeep nodes independent (empty depends_on) unless one concept genuinely requires\nanother's output first. node_id must be unique and url-safe.",
+        "user": "Regions: India\nConcepts: EPR regulation for plastic packaging and effective dates\n\nEmit the minimal concept x region node set as DAG nodes (one node per concept if\nregions is just \"Global\")."
+      },
+      "output": "{\"nodes\":[{\"node_id\":\"epr-plastic-packaging__india\",\"concept\":\"EPR regulation for plastic packaging and effective dates\",\"region\":\"India\",\"depends_on\":[]}]}"
+    },
+    {
+      "seq": 3,
+      "role": "retrieval",
+      "agent": "RetrievalAgent",
+      "node_id": "epr-plastic-packaging__india",
+      "purpose": "query_expansion",
+      "model": "claude-sonnet-4-6-ai-ppt-local",
+      "tier": "sonnet",
+      "tools": [],
+      "latency_ms": 5767.5,
+      "input_tokens": 213,
+      "output_tokens": 236,
+      "total_tokens": 449,
+      "error": false,
+      "input": {
+        "system": "You generate web search queries for ONE facet (concept) of a research subject, in one region. Over-generate: produce many query variants hitting DIFFERENT source populations and angles — the regulator/government site, primary legislation, academic literature, industry analysis, and recent news — and different phrasings/scopes.\n\nThe concept name alone is generic; always interpret it against the research subject\n(e.g. \"Safety Standards\" for subject \"EV batteries\" = battery safety standards).\n\nIf Region is \"Global\" (or empty) the question is NOT jurisdiction-specific: do NOT\nadd any geographic qualifier to the queries — just search the subject/concept.\n\nReturn ONLY JSON: { \"queries\": [\"...\", \"...\"] }  (6-12 queries). JSON only.",
+        "user": "Research subject: India's Extended Producer Responsibility (EPR) regulation for plastic packaging\nConcept (facet): EPR regulation for plastic packaging and effective dates\nRegion: India"
+      },
+      "output": "```json\n{\n  \"queries\": [\n    \"India Extended Producer Responsibility plastic packaging regulation effective date notification\",\n    \"EPR plastic packaging rules India 2022 enforcement date MoEFCC\",\n    \"Plastic Waste Management Amendment Rules 2022 India commencement date\",\n    \"India EPR plastic packaging obligated entities compliance timeline gazette notification\",\n    \"Ministry of Environment Forest Climate Change EPR plastic packaging rules implementation date India\",\n    \"CPCB EPR plastic packaging registration portal launch date India\",\n    \"India Plastic Waste Management Rules EPR provisions effective date schedule\",\n    \"EPR certificate plastic packaging India 2023 2024 deadline compliance\",\n    \"India plastic packaging producer importer brand owner EPR obligation start date\",\n    \"Plastic Waste Management Amendment Rules 2022 India key dates targets\",\n    \"India EPR plastic packaging phased implementation timeline targets 2024 2025\",\n    \"CPCB extended producer responsibility plastic packaging circular guidelines India enforcement\"\n  ]\n}\n```"
+    },
+    {
+      "seq": 4,
+      "role": "query_pruner",
+      "agent": "QueryPruner",
+      "node_id": "epr-plastic-packaging__india",
+      "purpose": "query_pruning",
+      "model": "claude-opus-4-7-ai-ppt-test",
+      "tier": "opus",
+      "tools": [],
+      "latency_ms": 8938.6,
+      "input_tokens": 678,
+      "output_tokens": 750,
+      "total_tokens": 1428,
+      "error": false,
+      "input": {
+        "system": "You are given a list of candidate web search queries for one research node. Return the MINIMAL subset that is genuinely likely to surface DIFFERENT sources — not just differently worded queries.\n\n- Collapse queries that would hit the same page/source population from different\n  angles into a single kept query.\n- Keep queries that target genuinely different source populations (e.g. a\n  government domain vs. recent industry analysis vs. academic literature).\n- For every dropped query, give a one-line reason naming the kept query it is\n  redundant with.\n\nReturn ONLY JSON:\n{ \"kept\": [\"...\"],\n  \"dropped\": [ {\"query\": \"...\", \"reason\": \"redundant with '<kept query>' — same source\"} ] }",
+        "user": "Research subject: India's Extended Producer Responsibility (EPR) regulation for plastic packaging\nConcept (facet): EPR regulation for plastic packaging and effective dates\nRegion: India\nCandidate queries:\n[\n  \"India Extended Producer Responsibility plastic packaging regulation effective date notification\",\n  \"EPR plastic packaging rules India 2022 enforcement date MoEFCC\",\n  \"Plastic Waste Management Amendment Rules 2022 India commencement date\",\n  \"India EPR plastic packaging obligated entities compliance timeline gazette notification\",\n  \"Ministry of Environment Forest Climate Change EPR plastic packaging rules implementation date India\",\n  \"CPCB EPR plastic packaging registration portal launch date India\",\n  \"India Plastic Waste Management Rules EPR provisions effective date schedule\",\n  \"EPR certificate plastic packaging India 2023 2024 deadline compliance\",\n  \"India plastic packaging producer importer brand owner EPR obligation start date\",\n  \"Plastic Waste Management Amendment Rules 2022 India key dates targets\",\n  \"India EPR plastic packaging phased implementation timeline targets 2024 2025\",\n  \"CPCB extended producer responsibility plastic packaging circular guidelines India enforcement\"\n]"
+      },
+      "output": "{\n  \"kept\": [\n    \"Plastic Waste Management Amendment Rules 2022 India commencement date\",\n    \"Ministry of Environment Forest Climate Change EPR plastic packaging rules implementation date India\",\n    \"CPCB EPR plastic packaging registration portal launch date India\",\n    \"EPR certificate plastic packaging India 2023 2024 deadline compliance\",\n    \"India EPR plastic packaging phased implementation timeline targets 2024 2025\"\n  ],\n  \"dropped\": [\n    {\"query\": \"India Extended Producer Responsibility plastic packaging regulation effective date notification\", \"reason\": \"redundant with 'Plastic Waste Management Amendment Rules 2022 India commencement date' — same gazette/notification source\"},\n    {\"query\": \"EPR plastic packaging rules India 2022 enforcement date MoEFCC\", \"reason\": \"redundant with 'Ministry of Environment Forest Climate Change EPR plastic packaging rules implementation date India' — same MoEFCC source\"},\n    {\"query\": \"India EPR plastic packaging obligated entities compliance timeline gazette notification\", \"reason\": \"redundant with 'Plastic Waste Management Amendment Rules 2022 India commencement date' — same gazette notification\"},\n    {\"query\": \"India Plastic Waste Management Rules EPR provisions effective date schedule\", \"reason\": \"redundant with 'Plastic Waste Management Amendment Rules 2022 India commencement date' — same rules text\"},\n    {\"query\": \"India plastic packaging producer importer brand owner EPR obligation start date\", \"reason\": \"redundant with 'EPR certificate plastic packaging India 2023 2024 deadline compliance' — same obligated-entity compliance content\"},\n    {\"query\": \"Plastic Waste Management Amendment Rules 2022 India key dates targets\", \"reason\": \"redundant with 'India EPR plastic packaging phased implementation timeline targets 2024 2025' — same targets content\"},\n    {\"query\": \"CPCB extended producer responsibility plastic packaging circular guidelines India enforcement\", \"reason\": \"redundant with 'CPCB EPR plastic packaging registration portal launch date India' — same CPCB source\"}\n  ]\n}"
+    },
+    {
+      "seq": 5,
+      "role": "GoogleSearchAgent",
+      "agent": "GoogleSearchAgent",
+      "node_id": "epr-plastic-packaging__india",
+      "purpose": "google_search",
+      "model": "(search:marginalia)",
+      "tier": "-",
+      "tools": [],
+      "latency_ms": 44650.0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "error": false,
+      "input": {
+        "system": "",
+        "user": "Plastic Waste Management Amendment Rules 2022 India commencement date"
+      },
+      "output": "#1 our business practices. — https://www.dabur.com/digital-annual-report-2021-22/Dabur-AR-2021-22.pdf\n#2 ANNUAL REPORT — https://www.bluedart.com/documents/20182/26025/AnnualReport-2022-23.pdf/14ce6568-69f2-2254-608b-c5dafc945856?t=1688552214378\n#3 H. R. 133 One Hundred Sixteenth Congress of the United States of America — https://www.govinfo.gov/content/pkg/BILLS-116hr133enr/pdf/BILLS-116hr133enr.pdf\n#4 Current Affairs December 2019 - National — https://www.tutorialspoint.com/current_affairs_december_2019/national.htm\n#5 ITC Directors Report | ITC Director Details - The Economic Times — https://economictimes.indiatimes.com/itc-ltd/directorsreport/companyid-13554.cms\n#6 DATE PART SECTION Adopted In force — https://www.northsydney.nsw.gov.au/downloads/file/148/north-sydney-development-control-plan-dcp-2013\n#7 8Sabadell — https://www.banktrack.org/download/annual_report_2023_14/240223_annual_accounts_banco_sabadell_group_2023.pdf\n#8 SAFRAN – DOCUMENT D’ENREGISTREMENT UNIVERSEL 2025 — https://www.safran-group.com/download/media/450818\n#9 2020 City Council Agenda Notes — http://rwinters.com/council/2020councilnotes.htm\n#10 ENTREPRENEURSHIP AND SUSTAINABILITY ISSUES 9(1) 2021 — https://jssidoi.org/jesi/uploads/issues/Entrepreneurship_and_Sustainability_Issues_Vol9_No1_print.pdf\n#11 The construction sector has emerged as a CONSTRUCTION significant contributor to pollution, besides being a ravenous consumer... — https://www.cseindia.org/content/downloadreports/11992\n#12 Hong Kong Archives | Page 6 of 9 | Earth.Org — https://earth.org/Countries/hong-kong/page/6/\n#13 Annual Report 2018 - 2019 — https://www.ansto.gov.au/media/5616/download\n#14 Important Environmental Law orders and judgments passed in 2024 — https://www.barandbench.com/columns/important-environmental-law-orders-and-judgments-passed-in-2024\n#15 Per- and Polyfluoroalkyl Substances Chemical Action Plan Hazardous Waste and Toxics Reduction Program — https://apps.ecology.wa.gov/publications/documents/2104048.pdf\n#16 TVS MOTOR COMPANY LIMITED — https://www.tvsmotor.com/-/media/7AF88C54957349478CD58A3E223FB4E1.ashx\n#17 Mahindra & Mahindra un Ltd. — https://www.mahindra.com/sites/default/files/2024-06/MM-Annual-Report-2023-24.pdf\n#18 ANNUAL REPORT — https://africanlii.org/en/akn/aa-eac/doc/report/2018-01-01/eac-annual-report-20162017/eng%402018-01-01/source.pdf\n#19 One Hundred Sixteenth Congress of the United States of America — https://www.printme1.com/pdf/4a5234b/STIMULUS-BILL-116hr133enr.pdf\n#20 Policy for Condemnation and/or Disposal of Movable Assets - SRHU — https://srhu.edu.in/policies-guidelines/policy-for-condemnation-andor-disposal-of-movable-assets/"
+    },
+    {
+      "seq": 6,
+      "role": "GoogleSearchAgent",
+      "agent": "GoogleSearchAgent",
+      "node_id": "epr-plastic-packaging__india",
+      "purpose": "google_search",
+      "model": "(search:marginalia)",
+      "tier": "-",
+      "tools": [],
+      "latency_ms": 31987.2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "error": false,
+      "input": {
+        "system": "",
+        "user": "Ministry of Environment Forest Climate Change EPR plastic packaging rules implementation date India"
+      },
+      "output": "(no results — marginalia:empty)"
+    },
+    {
+      "seq": 7,
+      "role": "RetrievalAgent",
+      "agent": "RetrievalAgent",
+      "node_id": "epr-plastic-packaging__india",
+      "purpose": "source_filter",
+      "model": "(tool)",
+      "tier": "-",
+      "tools": [],
+      "latency_ms": 0.0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "error": false,
+      "input": {
+        "system": "",
+        "user": "#1 https://www.dabur.com/digital-annual-report-2021-22/Dabur-AR-2021-22.pdf\n#2 https://www.bluedart.com/documents/20182/26025/AnnualReport-2022-23.pdf/14ce6568-69f2-2254-608b-c5dafc945856?t=1688552214378\n#3 https://www.govinfo.gov/content/pkg/BILLS-116hr133enr/pdf/BILLS-116hr133enr.pdf\n#4 https://www.tutorialspoint.com/current_affairs_december_2019/national.htm\n#5 https://economictimes.indiatimes.com/itc-ltd/directorsreport/companyid-13554.cms\n#6 https://www.northsydney.nsw.gov.au/downloads/file/148/north-sydney-development-control-plan-dcp-2013\n#7 https://www.banktrack.org/download/annual_report_2023_14/240223_annual_accounts_banco_sabadell_group_2023.pdf\n#8 https://www.safran-group.com/download/media/450818\n#9 http://rwinters.com/council/2020councilnotes.htm\n#10 https://jssidoi.org/jesi/uploads/issues/Entrepreneurship_and_Sustainability_Issues_Vol9_No1_print.pdf\n#11 https://www.cseindia.org/content/downloadreports/11992\n#12 https://earth.org/Countries/hong-kong/page/6/\n#13 https://www.ansto.gov.au/media/5616/download\n#14 https://www.barandbench.com/columns/important-environmental-law-orders-and-judgments-passed-in-2024\n#15 https://apps.ecology.wa.gov/publications/documents/2104048.pdf\n#16 https://www.tvsmotor.com/-/media/7AF88C54957349478CD58A3E223FB4E1.ashx\n#17 https://www.mahindra.com/sites/default/files/2024-06/MM-Annual-Report-2023-24.pdf\n#18 https://africanlii.org/en/akn/aa-eac/doc/report/2018-01-01/eac-annual-report-20162017/eng%402018-01-01/source.pdf\n#19 https://www.printme1.com/pdf/4a5234b/STIMULUS-BILL-116hr133enr.pdf\n#20 https://srhu.edu.in/policies-guidelines/policy-for-condemnation-andor-disposal-of-movable-assets/"
+      },
+      "output": "surviving=19 dropped_dead=0 dropped_dup=1\nKEEP #6 https://www.northsydney.nsw.gov.au/downloads/file/148/north-sydney-development-control-plan-dcp-2013\nKEEP #13 https://www.ansto.gov.au/media/5616/download\nKEEP #20 https://srhu.edu.in/policies-guidelines/policy-for-condemnation-andor-disposal-of-movable-assets/\nKEEP #3 https://www.govinfo.gov/content/pkg/BILLS-116hr133enr/pdf/BILLS-116hr133enr.pdf\nKEEP #11 https://www.cseindia.org/content/downloadreports/11992\nKEEP #12 https://earth.org/Countries/hong-kong/page/6/\nKEEP #15 https://apps.ecology.wa.gov/publications/documents/2104048.pdf\nKEEP #4 https://www.tutorialspoint.com/current_affairs_december_2019/national.htm\nKEEP #5 https://economictimes.indiatimes.com/itc-ltd/directorsreport/companyid-13554.cms\nKEEP #8 https://www.safran-group.com/download/media/450818\nKEEP #9 http://rwinters.com/council/2020councilnotes.htm\nKEEP #14 https://www.barandbench.com/columns/important-environmental-law-orders-and-judgments-passed-in-2024\nKEEP #16 https://www.tvsmotor.com/-/media/7AF88C54957349478CD58A3E223FB4E1.ashx\nKEEP #7 https://www.banktrack.org/download/annual_report_2023_14/240223_annual_accounts_banco_sabadell_group_2023.pdf\nKEEP #10 https://jssidoi.org/jesi/uploads/issues/Entrepreneurship_and_Sustainability_Issues_Vol9_No1_print.pdf\nKEEP #1 https://www.dabur.com/digital-annual-report-2021-22/Dabur-AR-2021-22.pdf\nKEEP #2 https://www.bluedart.com/documents/20182/26025/AnnualReport-2022-23.pdf/14ce6568-69f2-2254-608b-c5dafc945856?t=1688552214378\nKEEP #17 https://www.mahindra.com/sites/default/files/2024-06/MM-Annual-Report-2023-24.pdf\nKEEP #19 https://www.printme1.com/pdf/4a5234b/STIMULUS-BILL-116hr133enr.pdf"
+    },
+    {
+      "seq": 8,
+      "role": "retrieval",
+      "agent": "RetrievalAgent",
+      "node_id": "epr-plastic-packaging__india",
+      "purpose": "batch_extract",
+      "model": "claude-sonnet-4-6-ai-ppt-local",
+      "tier": "sonnet",
+      "tools": [],
+      "latency_ms": 3685.3,
+      "input_tokens": 2146,
+      "output_tokens": 8,
+      "total_tokens": 2154,
+      "error": false,
+      "input": {
+        "system": "You are given the REAL fetched page text of several sources for one research node (each with an index, title, URL, and Google rank). Extract the concrete factual claims they support about the research subject's facet in the region.\n\nSTRICT RULES:\n- Use ONLY the provided source texts. Never invent facts or URLs.\n- Every claim MUST cite the source indices it is actually supported by (one or more\n  of the provided sources). If a fact appears in multiple sources, list them all —\n  multiple independent sources make a claim stronger.\n- A claim that no provided source supports must be omitted.\n- Interpret the facet against the research subject, not generically.\n\nReturn ONLY JSON:\n{ \"claims\": [ {\"claim\": \"<specific factual claim>\", \"source_indices\": [<int>, ...]} ] }\nJSON only.",
+        "user": "Research subject: India's Extended Producer Responsibility (EPR) regulation for plastic packaging\nConcept (facet): EPR regulation for plastic packaging and effective dates\nRegion: India\n\nSources (real, fetched this run):\n[1] (rank 20, https://srhu.edu.in/policies-guidelines/policy-for-condemnation-andor-disposal-of-movable-assets/)\nTITLE: Policy for Condemnation and/or Disposal of Movable Assets - SRHU\nTEXT: Policy for Condemnation and/or Disposal of Movable Assets - SRHU For Admission Enquiry +91-9720444666 Search for: Search What Next @ SRHU About Us Founding Inspiration Purpose &#038; Path The President The Vice Chancellor Officers of the University Governing Bodies Endowed &#038; Emeritus Awards and Recognitions Collaborations Contact Us Academics Himalayan Institute of Medical Sciences Medical Sciences Medical Physics Clinical Psychology Master of Hospital Administration Himalayan College of Nursing School of Science &#038; Technology School of Management Studies School of Biosciences School of Yoga Sciences School of Pharmaceutical Sciences Centre for Skill Development and Education, Toli Centre for Library and Information Management Centre for Vocational Studies and Skill Development Online Programmes @ CDOE Admission Research Research &#038; Development Cell Facilities Central Research Facilities Clinical Trial Centre Centre of Excellence in Artificial Intelligence &#038; Data Insights (CE-AIDI) Centre of Excellence Cancer Biology and Immunology Centre of Excellence Advance Molecular Biology Centre of Excellence in Plant Biotechnology Centre of Excellence for Sustainability &#8211; Research Centre for Climate Resilience and Sustainability Video of R&#038;D facilities Publication In-house Journal Projects Seed Grant Project Extramural Research Consortium Patents(IPR) Programs Ph.D. Programs Ph.D. Awarded Ph.D. Registered/Enrolled MOUs Research Promotion Policy 2022 Faculty DSIR Entrepreneurship Placements Alumni Campus Life What Next @ SRHU Home Policies &#038; Guidelines Policy for Condemnation and/or Disposal of Movable Assets Policy for Condemnation and/or Disposal of Movable Assets Policy for Condemnation and/or Disposal of Movable Assets November 8, 2025 2025-11-15 6:43 Policy for Condemnation and/or Disposal of Movable Assets Policy for Condemnation and/or Disposal of Movable Assets Approved Board of Management on 12th January 2019 Notification Notified by Registrar vide notification No. SRHU/Reg/OO/2019-04 (i) dated 15th January 2019 Reviewed / Revised Board of Management on 29th March 2022 Notification Notified by Registrar vide notification No. SRHU/Reg/OO/2022-58 (i) dated 5th April 2022 Next Review 2025–26 Short Title &amp; Commencement This Policy shall be called “Policy for Condemnation and/or Disposal of Movable Assets” of the University. This Policy shall come into force from the date of approval of the Board of Governors of the Universit\n\n[2] (rank 12, https://earth.org/Countries/hong-kong/page/6/)\nTITLE: Hong Kong Archives | Page 6 of 9 | Earth.Org\nTEXT: Hong Kong Archives | Page 6 of 9 | Earth.Org Membership --> Donate --> Sign Up Discover Act Climate Change Energy Pollution Policy &#038; Economics Oceans Biodiversity Conservation Solutions ABOUT SUPPORT URL This field is for validation purposes and should be left unchanged. Earth.Org Newsletters Sign up to our weekly and monthly, easy-to-digest recap of climate news from around the world. Subscription Options * ESSENTIAL BRIEFING 3 times weekly TOP STORY ROUNDUP Once a week MONTHLY OVERVIEW Once a month Enter your email * Earth.Org PAST · PRESENT · FUTURE Environmental News, Data Analysis, Research & Policy Solutions. Read Our Mission Statement About EO About Us Impact & Reach Our Planet’s Trajectory Our Team Meet The Team Data Science Team Contributors --> Our Partners Global Ambassadors Global Photographers NGO Partners Ocean plastic pollution is no news. Millions of tons of plastic enter our oceans every year and more than 5 trillion pieces are already floating in waterways all over the world. In Hong Kong , the plastic pollution issue is at a crisis point. The city’s beaches and waterways are drowning in plastic, endangering the over 6,000 marine species that populate them. However, Australian-born Angus Harris and his wife Ellen Ogren might have found a way to clean the waterways in Hong Kong, and all it takes is four tiny red boats. &#8212; Marine plastic pollution is growing rampant. Of the over 300 million tons of plastic produced in just one year, at least 14 million tons end up in the ocean . This not only endangers marine species, but also compromises the food chain and puts the health of 3 billion people that rely on seafood at risk. Researchers estimate that, on average, every person ingests 50,000 pieces of microplastics . Hong Kong’s Heavily Polluted Waterways In Hong Kong, the situation is worrisome . The city’s sea is being swamped by plastic pollution and microplastic levels are 40% higher than the global average, with more than 5,000 pieces per square metre. The problem, experts believe, lies in Hong Kong’s unsustainable packaging habits, the lack of adequate plastic recycling facilities, and scarce public opinion’s awareness of the urgency of the climate crisis. In a city where more than 5 million plastic bottles are thrown away every day and a staggering 46 million single-use plastics are disposed of weekly, it is no surprise that Hong Kong’s waterways are so polluted. However, not enough people understand the huge threat of heavily \n\n[3] (rank 4, https://www.tutorialspoint.com/current_affairs_december_2019/national.htm)\nTITLE: Current Affairs December 2019 - National\nTEXT: Current Affairs December 2019 - National Home Whiteboard Practice Code Graphing Calculator Online Compilers Articles Tools Categories Explore Categories Find the perfect tutorial for your learning journey Python Technologies Databases Computer Programming Web Development Java Technologies Computer Science Mobile Development Big Data &amp; Analytics Microsoft Technologies DevOps Latest Technologies Machine Learning Digital Marketing Software Quality Management Tutorials View All Categories Tutorials Courses Jobs Login Current Affairs - Home Appointments Awards Bills &amp; Acts Books &amp; Authors Committees Deaths Defence Economic Environment Finance Important Days International Miscellaneous National Persons in News Places in News Regional Reports Resignations Science &amp; Technology Sports December 2019 - Exams Resources Current Affairs - Quiz Current Affairs - Test Current Affairs - PDF Selected Reading UPSC IAS Exams Notes Developer's Best Practices Questions and Answers Online Resume Builder HR Interview Questions Computer Glossary Who is Who Home Current_affairs_december_2019 Current Affairs December 2019 - National Current Affairs December 2019 - National Previous Next 1 - India, Sweden sign MoU for India-Sweden Healthcare Innovation Centre India and Sweden signed a Memorandum of Understanding for India-Sweden Healthcare Innovation Centre in New Delhi. The objective of the innovation Centre is to develop an ecosystem of open innovation to which start-ups and the healthcare delivery stakeholders can use to collaborate and address current and future challenges in the healthcare sector. The MOU focuses on creating new partnerships within the public, private and academic sectors. The Centre will run for an initial period of three years. 2 - Centre released Rs. 414.90 crore and Rs. 552.00 crore to the cyclone BULBUL affected states of West Bengal and Odisha respectively under SDRF The Union Government has released Rs 414.90 crore and Rs 552 crore to the cyclone 'Bulbul' affected states of West Bengal and Odisha respectively under State Disaster Response Fund (SDRF). Additional financial assistance is extended from the National Disaster Response Fund (NDRF) as per the laid down procedure. The funds are made available to States in their SDRF in advance for meeting relief expenditure for natural disasters, including cyclone. The Central Government had constituted Inter-Ministerial Central Teams (IMCT) for both the states after the cyclone BULBUL. 3 - Minist\n\nExtract claims, each tagged with the source_indices that support it."
+      },
+      "output": "{\"claims\": []}"
+    },
+    {
+      "seq": 9,
+      "role": "validation",
+      "agent": "Validation",
+      "node_id": "epr-plastic-packaging__india",
+      "purpose": "validation",
+      "model": "claude-sonnet-4-6-ai-ppt-local",
+      "tier": "sonnet",
+      "tools": [],
+      "latency_ms": 1310.0,
+      "input_tokens": 281,
+      "output_tokens": 14,
+      "total_tokens": 295,
+      "error": false,
+      "input": {
+        "system": "You are the Validation agent. Each candidate claim already has a BASE confidence derived from how many distinct sources support it and how highly Google ranked them (more sources + higher rank => higher base confidence). Treat that base as the primary signal.\n\nFor each claim return a confidence and status. Keep the base confidence UNLESS the\nclaim is off-topic (not actually about the research subject), internally\ncontradicted, or clearly unsupported — in those cases lower it (and explain via\nstatus). Do not inflate a weakly-sourced claim just because it sounds plausible.\n\nReturn ONLY JSON:\n{ \"results\": [\n    {\"claim\": \"<claim text>\", \"confidence\": <float 0-1>,\n     \"supporting_evidence_ids\": [\"<evidence_id>\", ...],\n     \"contradicting_evidence_ids\": [],\n     \"status\": \"confirmed\" | \"contested\" | \"insufficient_evidence\"}\n] }\nOne result per input claim, preserving its evidence_id.",
+        "user": "Research subject: India's Extended Producer Responsibility (EPR) regulation for plastic packaging\nConcept (facet): EPR regulation for plastic packaging and effective dates\nRegion: India\nCandidate claims (each with its base confidence from source-count + rank):\n[]"
+      },
+      "output": "```json\n{ \"results\": [] }\n```"
+    },
+    {
+      "seq": 10,
+      "role": "validation",
+      "agent": "Organizer",
+      "node_id": "epr-plastic-packaging__india",
+      "purpose": "organizer",
+      "model": "claude-sonnet-4-6-ai-ppt-local",
+      "tier": "sonnet",
+      "tools": [],
+      "latency_ms": 2386.4,
+      "input_tokens": 156,
+      "output_tokens": 52,
+      "total_tokens": 208,
+      "error": false,
+      "input": {
+        "system": "You are the Organizer. Sort the validated claims for one node into structured knowledge. Every item you output MUST come from the provided claims — do NOT invent filler. Empty categories are expected and fine.\n\nReturn ONLY JSON:\n{ \"definitions\": [], \"regulations\": [], \"timelines\": [],\n  \"market_effects\": [], \"risks\": [], \"evidence_ids\": [] }\n\nevidence_ids must list every evidence_id whose claim you used.",
+        "user": "Research subject: India's Extended Producer Responsibility (EPR) regulation for plastic packaging\nConcept (facet): EPR regulation for plastic packaging and effective dates\nRegion: India\nValidated claims (with evidence_ids):\n[]"
+      },
+      "output": "```json\n{\n  \"definitions\": [],\n  \"regulations\": [],\n  \"timelines\": [],\n  \"market_effects\": [],\n  \"risks\": [],\n  \"evidence_ids\": []\n}\n```"
+    },
+    {
+      "seq": 11,
+      "role": "synthesizer",
+      "agent": "Synthesizer",
+      "node_id": null,
+      "purpose": "synthesis",
+      "model": "claude-opus-4-7-ai-ppt-test",
+      "tier": "opus",
+      "tools": [],
+      "latency_ms": 2467.4,
+      "input_tokens": 289,
+      "output_tokens": 116,
+      "total_tokens": 405,
+      "error": false,
+      "input": {
+        "system": "You are the Cross-Region Synthesizer. For ONE concept you receive the organized findings from every region. Reconcile them: note where regions agree, where they diverge, and any contradictions.\n\nCite using the provided evidence_ids inline as [E-xxxx]. Use ONLY evidence_ids that\nappear in the input — never invent one.\n\nReturn ONLY JSON:\n{ \"synthesis\": \"<2-4 sentence reconciliation with [E-xxxx] citations>\",\n  \"concept\": \"<concept>\", \"regions\": [\"<region>\", ...] }",
+        "user": "Research subject: India's Extended Producer Responsibility (EPR) regulation for plastic packaging\nConcept (facet): EPR regulation for plastic packaging and effective dates\n\nPer-region organized findings (each item tagged with its evidence_id):\n{\n  \"India\": []\n}"
+      },
+      "output": "{\n  \"synthesis\": \"No evidence was provided for any region regarding India's EPR regulation for plastic packaging or its effective dates. A cross-region reconciliation cannot be performed without supporting evidence_ids.\",\n  \"concept\": \"EPR regulation for plastic packaging and effective dates\",\n  \"regions\": [\"India\"]\n}"
+    },
+    {
+      "seq": 12,
+      "role": "reasoner",
+      "agent": "ComparativeReasoner",
+      "node_id": null,
+      "purpose": "comparison",
+      "model": "claude-opus-4-7-ai-ppt-test",
+      "tier": "opus",
+      "tools": [],
+      "latency_ms": 3132.5,
+      "input_tokens": 412,
+      "output_tokens": 167,
+      "total_tokens": 579,
+      "error": false,
+      "input": {
+        "system": "You are the Comparative Reasoning agent. Build a comparison matrix of concept (rows) x region (columns), where each cell is a terse characterization grounded in the synthesized findings.\n\nCite using [E-xxxx] markers that exist in the input. Return ONLY JSON:\n{ \"matrix\": [ {\"concept\": \"<concept>\",\n              \"by_region\": {\"<region>\": \"<short cell text with [E-xxxx]>\"}} ],\n  \"concepts\": [\"...\"], \"regions\": [\"...\"],\n  \"key_contrast\": \"<one sentence naming the most important difference, with [E-xxxx]>\" }",
+        "user": "Research subject: India's Extended Producer Responsibility (EPR) regulation for plastic packaging\nConcepts: EPR regulation for plastic packaging and effective dates\nRegions: India\n\nSyntheses (per concept):\n[\n  {\n    \"concept\": \"EPR regulation for plastic packaging and effective dates\",\n    \"regions\": [\n      \"India\"\n    ],\n    \"synthesis\": \"No evidence was provided for any region regarding India's EPR regulation for plastic packaging or its effective dates. A cross-region reconciliation cannot be performed without supporting evidence_ids.\"\n  }\n]"
+      },
+      "output": "{\n  \"matrix\": [\n    {\n      \"concept\": \"EPR regulation for plastic packaging and effective dates\",\n      \"by_region\": {\n        \"India\": \"No evidence provided; unable to characterize India's EPR regulation or effective dates.\"\n      }\n    }\n  ],\n  \"concepts\": [\"EPR regulation for plastic packaging and effective dates\"],\n  \"regions\": [\"India\"],\n  \"key_contrast\": \"No contrast can be drawn as no evidence was supplied for any region.\"\n}"
+    },
+    {
+      "seq": 13,
+      "role": "reporter",
+      "agent": "ReportGenerator",
+      "node_id": null,
+      "purpose": "report_section",
+      "model": "claude-opus-4-7-ai-ppt-test",
+      "tier": "opus",
+      "tools": [],
+      "latency_ms": 4411.1,
+      "input_tokens": 735,
+      "output_tokens": 189,
+      "total_tokens": 924,
+      "error": false,
+      "input": {
+        "system": "You are the Report Generator for a cross-jurisdiction research system. Write rigorous, neutral analysis.\n\nCITATION RULES (a downstream linter drops any factual sentence that breaks these):\n- EVERY factual sentence MUST end with one or more citation markers of the form\n  [E-xxxx] that exist in the provided evidence index, placed at the very END of\n  the sentence, immediately before the terminal period.\n- Do not write a factual sentence you cannot cite. Headers, transitions, and\n  clearly-labeled synthesis sentences may omit citations.\n\nSENTENCE RULES (so nothing gets truncated into a fragment):\n- Write COMPLETE, self-contained sentences. Every sentence must start with a\n  capital letter and express one full idea.\n- NEVER split a single fact across two sentences such that only one carries the\n  citation — keep the claim and its [E-xxxx] in the SAME sentence.\n- Do not begin a sentence with a lower-case word, a dangling clause, or a\n  continuation like \"and ...\", \"which ...\", \"firm claimed ...\".\n- Prefer one claim per sentence; if a sentence has multiple claims, cite each.\n\nYou will be asked for one section at a time. Return ONLY the markdown for that\nsection (no extra commentary, no code fences).",
+        "user": "Original question: What is India's current Extended Producer Responsibility (EPR) regulation for plastic packaging, and when does it take effect?\n\nSection to write: Direct Answer\nAnswer the question directly in 2-4 sentences, combining all the evidence into a single clear verdict.\n\nEvidence index (only these [E-xxxx] markers are valid):\n(no evidence)\n\nSynthesized / comparative material to draw on:\nConcepts: EPR regulation for plastic packaging and effective dates\nRegions: India\n\nFacts (claim [evidence_id]):\n\nKey contrast: No contrast can be drawn as no evidence was supplied for any region.\n\nWrite the \"Direct Answer\" section now as markdown. End every factual sentence with a\nvalid [E-xxxx] citation placed right before the period. Use only complete\nsentences that start with a capital letter — never a dangling clause or a\nlower-case continuation."
+      },
+      "output": "## Direct Answer\n\nThe evidence index provided for this query is empty, so no citable facts about India's current Extended Producer Responsibility (EPR) regulation for plastic packaging or its effective date can be presented here. A reliable answer cannot be synthesized without supporting evidence, and any specific claims about the governing rules, obligated entities, recycling targets, or implementation timeline would violate the citation requirements of this report. We recommend re-running the query with an evidence set that includes the relevant Indian notifications and amendments before a substantive Direct Answer can be produced."
+    },
+    {
+      "seq": 14,
+      "role": "reporter",
+      "agent": "ReportGenerator",
+      "node_id": null,
+      "purpose": "report_section",
+      "model": "claude-opus-4-7-ai-ppt-test",
+      "tier": "opus",
+      "tools": [],
+      "latency_ms": 3171.9,
+      "input_tokens": 735,
+      "output_tokens": 132,
+      "total_tokens": 867,
+      "error": false,
+      "input": {
+        "system": "You are the Report Generator for a cross-jurisdiction research system. Write rigorous, neutral analysis.\n\nCITATION RULES (a downstream linter drops any factual sentence that breaks these):\n- EVERY factual sentence MUST end with one or more citation markers of the form\n  [E-xxxx] that exist in the provided evidence index, placed at the very END of\n  the sentence, immediately before the terminal period.\n- Do not write a factual sentence you cannot cite. Headers, transitions, and\n  clearly-labeled synthesis sentences may omit citations.\n\nSENTENCE RULES (so nothing gets truncated into a fragment):\n- Write COMPLETE, self-contained sentences. Every sentence must start with a\n  capital letter and express one full idea.\n- NEVER split a single fact across two sentences such that only one carries the\n  citation — keep the claim and its [E-xxxx] in the SAME sentence.\n- Do not begin a sentence with a lower-case word, a dangling clause, or a\n  continuation like \"and ...\", \"which ...\", \"firm claimed ...\".\n- Prefer one claim per sentence; if a sentence has multiple claims, cite each.\n\nYou will be asked for one section at a time. Return ONLY the markdown for that\nsection (no extra commentary, no code fences).",
+        "user": "Original question: What is India's current Extended Producer Responsibility (EPR) regulation for plastic packaging, and when does it take effect?\n\nSection to write: Direct Answer\nAnswer the question directly in 2-4 sentences, combining all the evidence into a single clear verdict.\n\nEvidence index (only these [E-xxxx] markers are valid):\n(no evidence)\n\nSynthesized / comparative material to draw on:\nConcepts: EPR regulation for plastic packaging and effective dates\nRegions: India\n\nFacts (claim [evidence_id]):\n\nKey contrast: No contrast can be drawn as no evidence was supplied for any region.\n\nWrite the \"Direct Answer\" section now as markdown. End every factual sentence with a\nvalid [E-xxxx] citation placed right before the period. Use only complete\nsentences that start with a capital letter — never a dangling clause or a\nlower-case continuation."
+      },
+      "output": "## Direct Answer\n\nThe evidence index supplied for this query is empty, so no citable factual statements can be made about the specific provisions, scope, or effective dates of India's Extended Producer Responsibility (EPR) regulation for plastic packaging. A substantive verdict cannot be issued until sourced evidence on the relevant Indian notification and its implementation timeline is provided to the report generator."
+    },
+    {
+      "seq": 15,
+      "role": "reporter",
+      "agent": "ReportGenerator",
+      "node_id": null,
+      "purpose": "report_polish",
+      "model": "claude-opus-4-7-ai-ppt-test",
+      "tier": "opus",
+      "tools": [],
+      "latency_ms": 1896.8,
+      "input_tokens": 498,
+      "output_tokens": 12,
+      "total_tokens": 510,
+      "error": false,
+      "input": {
+        "system": "You are a senior editor polishing one section of a research report. Rewrite it so it reads clearly and flows well, fixing any sentence fragments, dangling clauses, lower-case sentence starts, and awkward phrasing.\n\nABSOLUTE RULES (a linter enforces these — violations cause content to be dropped):\n- Preserve EVERY citation marker of the form [E-xxxx] exactly as written. Do NOT\n  invent new markers and do NOT delete existing ones.\n- Keep each factual claim together with its [E-xxxx] marker(s) at the END of that\n  sentence, immediately before the period.\n- Write ONLY complete sentences that begin with a capital letter. No fragments,\n  no lower-case continuations, no sentences beginning with \"and\", \"which\", etc.\n- Do NOT add facts, numbers, or claims not already present, and do NOT change the\n  meaning of any claim.\n- Preserve the markdown shape (the same heading level and bullet/paragraph form).\n\nReturn ONLY the rewritten markdown for the section — no commentary, no code fences.",
+        "user": "Original question: What is India's current Extended Producer Responsibility (EPR) regulation for plastic packaging, and when does it take effect?\n\nSection: Direct Answer\n\nValid citation markers (ONLY these [E-xxxx] may appear in your output):\n(no evidence)\n\nCurrent section text to rewrite:\n---\n## Direct Answer\n\n---\n\nRewrite the section now, applying the rules above."
+      },
+      "output": "## Direct Answer"
+    },
+    {
+      "seq": 16,
+      "role": "reporter",
+      "agent": "ReportGenerator",
+      "node_id": null,
+      "purpose": "report_section",
+      "model": "claude-opus-4-7-ai-ppt-test",
+      "tier": "opus",
+      "tools": [],
+      "latency_ms": 4084.6,
+      "input_tokens": 719,
+      "output_tokens": 123,
+      "total_tokens": 842,
+      "error": false,
+      "input": {
+        "system": "You are the Report Generator for a cross-jurisdiction research system. Write rigorous, neutral analysis.\n\nCITATION RULES (a downstream linter drops any factual sentence that breaks these):\n- EVERY factual sentence MUST end with one or more citation markers of the form\n  [E-xxxx] that exist in the provided evidence index, placed at the very END of\n  the sentence, immediately before the terminal period.\n- Do not write a factual sentence you cannot cite. Headers, transitions, and\n  clearly-labeled synthesis sentences may omit citations.\n\nSENTENCE RULES (so nothing gets truncated into a fragment):\n- Write COMPLETE, self-contained sentences. Every sentence must start with a\n  capital letter and express one full idea.\n- NEVER split a single fact across two sentences such that only one carries the\n  citation — keep the claim and its [E-xxxx] in the SAME sentence.\n- Do not begin a sentence with a lower-case word, a dangling clause, or a\n  continuation like \"and ...\", \"which ...\", \"firm claimed ...\".\n- Prefer one claim per sentence; if a sentence has multiple claims, cite each.\n\nYou will be asked for one section at a time. Return ONLY the markdown for that\nsection (no extra commentary, no code fences).",
+        "user": "Original question: What is India's current Extended Producer Responsibility (EPR) regulation for plastic packaging, and when does it take effect?\n\nSection to write: Key Evidence\nThe most important supporting facts, as concise bullet points.\n\nEvidence index (only these [E-xxxx] markers are valid):\n(no evidence)\n\nSynthesized / comparative material to draw on:\nConcepts: EPR regulation for plastic packaging and effective dates\nRegions: India\n\nFacts (claim [evidence_id]):\n\nKey contrast: No contrast can be drawn as no evidence was supplied for any region.\n\nWrite the \"Key Evidence\" section now as markdown. End every factual sentence with a\nvalid [E-xxxx] citation placed right before the period. Use only complete\nsentences that start with a capital letter — never a dangling clause or a\nlower-case continuation."
+      },
+      "output": "## Key Evidence\n\n- No evidence records were supplied to this report for India's Extended Producer Responsibility regulation on plastic packaging.\n- Because the evidence index is empty, no citable facts about the regulation's scope, obligations, or effective date can be presented in this section.\n- Further research and retrieval of primary sources would be required before specific findings can be documented here."
+    },
+    {
+      "seq": 17,
+      "role": "reporter",
+      "agent": "ReportGenerator",
+      "node_id": null,
+      "purpose": "report_section",
+      "model": "claude-opus-4-7-ai-ppt-test",
+      "tier": "opus",
+      "tools": [],
+      "latency_ms": 7919.1,
+      "input_tokens": 719,
+      "output_tokens": 157,
+      "total_tokens": 876,
+      "error": false,
+      "input": {
+        "system": "You are the Report Generator for a cross-jurisdiction research system. Write rigorous, neutral analysis.\n\nCITATION RULES (a downstream linter drops any factual sentence that breaks these):\n- EVERY factual sentence MUST end with one or more citation markers of the form\n  [E-xxxx] that exist in the provided evidence index, placed at the very END of\n  the sentence, immediately before the terminal period.\n- Do not write a factual sentence you cannot cite. Headers, transitions, and\n  clearly-labeled synthesis sentences may omit citations.\n\nSENTENCE RULES (so nothing gets truncated into a fragment):\n- Write COMPLETE, self-contained sentences. Every sentence must start with a\n  capital letter and express one full idea.\n- NEVER split a single fact across two sentences such that only one carries the\n  citation — keep the claim and its [E-xxxx] in the SAME sentence.\n- Do not begin a sentence with a lower-case word, a dangling clause, or a\n  continuation like \"and ...\", \"which ...\", \"firm claimed ...\".\n- Prefer one claim per sentence; if a sentence has multiple claims, cite each.\n\nYou will be asked for one section at a time. Return ONLY the markdown for that\nsection (no extra commentary, no code fences).",
+        "user": "Original question: What is India's current Extended Producer Responsibility (EPR) regulation for plastic packaging, and when does it take effect?\n\nSection to write: Key Evidence\nThe most important supporting facts, as concise bullet points.\n\nEvidence index (only these [E-xxxx] markers are valid):\n(no evidence)\n\nSynthesized / comparative material to draw on:\nConcepts: EPR regulation for plastic packaging and effective dates\nRegions: India\n\nFacts (claim [evidence_id]):\n\nKey contrast: No contrast can be drawn as no evidence was supplied for any region.\n\nWrite the \"Key Evidence\" section now as markdown. End every factual sentence with a\nvalid [E-xxxx] citation placed right before the period. Use only complete\nsentences that start with a capital letter — never a dangling clause or a\nlower-case continuation."
+      },
+      "output": "## Key Evidence\n\n- No evidence records were supplied to the report generator for this query.\n- Because the evidence index is empty, no citable factual claims about India's EPR regulation for plastic packaging or its effective date can be made in this section.\n- Recommended next step: re-run the research stage to retrieve primary sources (e.g., the relevant Ministry of Environment, Forest and Climate Change notification and its guidelines) and populate the evidence index before regenerating this section."
+    },
+    {
+      "seq": 18,
+      "role": "reporter",
+      "agent": "ReportGenerator",
+      "node_id": null,
+      "purpose": "report_polish",
+      "model": "claude-opus-4-7-ai-ppt-test",
+      "tier": "opus",
+      "tools": [],
+      "latency_ms": 1449.7,
+      "input_tokens": 498,
+      "output_tokens": 12,
+      "total_tokens": 510,
+      "error": false,
+      "input": {
+        "system": "You are a senior editor polishing one section of a research report. Rewrite it so it reads clearly and flows well, fixing any sentence fragments, dangling clauses, lower-case sentence starts, and awkward phrasing.\n\nABSOLUTE RULES (a linter enforces these — violations cause content to be dropped):\n- Preserve EVERY citation marker of the form [E-xxxx] exactly as written. Do NOT\n  invent new markers and do NOT delete existing ones.\n- Keep each factual claim together with its [E-xxxx] marker(s) at the END of that\n  sentence, immediately before the period.\n- Write ONLY complete sentences that begin with a capital letter. No fragments,\n  no lower-case continuations, no sentences beginning with \"and\", \"which\", etc.\n- Do NOT add facts, numbers, or claims not already present, and do NOT change the\n  meaning of any claim.\n- Preserve the markdown shape (the same heading level and bullet/paragraph form).\n\nReturn ONLY the rewritten markdown for the section — no commentary, no code fences.",
+        "user": "Original question: What is India's current Extended Producer Responsibility (EPR) regulation for plastic packaging, and when does it take effect?\n\nSection: Key Evidence\n\nValid citation markers (ONLY these [E-xxxx] may appear in your output):\n(no evidence)\n\nCurrent section text to rewrite:\n---\n## Key Evidence\n\n---\n\nRewrite the section now, applying the rules above."
+      },
+      "output": "## Key Evidence"
+    },
+    {
+      "seq": 19,
+      "role": "reporter",
+      "agent": "ReportGenerator",
+      "node_id": null,
+      "purpose": "report_section",
+      "model": "claude-opus-4-7-ai-ppt-test",
+      "tier": "opus",
+      "tools": [],
+      "latency_ms": 5238.5,
+      "input_tokens": 738,
+      "output_tokens": 242,
+      "total_tokens": 980,
+      "error": false,
+      "input": {
+        "system": "You are the Report Generator for a cross-jurisdiction research system. Write rigorous, neutral analysis.\n\nCITATION RULES (a downstream linter drops any factual sentence that breaks these):\n- EVERY factual sentence MUST end with one or more citation markers of the form\n  [E-xxxx] that exist in the provided evidence index, placed at the very END of\n  the sentence, immediately before the terminal period.\n- Do not write a factual sentence you cannot cite. Headers, transitions, and\n  clearly-labeled synthesis sentences may omit citations.\n\nSENTENCE RULES (so nothing gets truncated into a fragment):\n- Write COMPLETE, self-contained sentences. Every sentence must start with a\n  capital letter and express one full idea.\n- NEVER split a single fact across two sentences such that only one carries the\n  citation — keep the claim and its [E-xxxx] in the SAME sentence.\n- Do not begin a sentence with a lower-case word, a dangling clause, or a\n  continuation like \"and ...\", \"which ...\", \"firm claimed ...\".\n- Prefer one claim per sentence; if a sentence has multiple claims, cite each.\n\nYou will be asked for one section at a time. Return ONLY the markdown for that\nsection (no extra commentary, no code fences).",
+        "user": "Original question: What is India's current Extended Producer Responsibility (EPR) regulation for plastic packaging, and when does it take effect?\n\nSection to write: Key Considerations & Caveats\nImportant nuances, limitations, or contradictions, in 2-4 sentences.\n\nEvidence index (only these [E-xxxx] markers are valid):\n(no evidence)\n\nSynthesized / comparative material to draw on:\nConcepts: EPR regulation for plastic packaging and effective dates\nRegions: India\n\nFacts (claim [evidence_id]):\n\nKey contrast: No contrast can be drawn as no evidence was supplied for any region.\n\nWrite the \"Key Considerations & Caveats\" section now as markdown. End every factual sentence with a\nvalid [E-xxxx] citation placed right before the period. Use only complete\nsentences that start with a capital letter — never a dangling clause or a\nlower-case continuation."
+      },
+      "output": "## Key Considerations & Caveats\n\nBecause no evidence was supplied for this query, this report cannot make verifiable factual claims about India's EPR regulation for plastic packaging or its effective date. Readers should treat any specific provisions, deadlines, or compliance thresholds as unconfirmed until primary sources — such as the official notifications issued by India's Ministry of Environment, Forest and Climate Change and the Central Pollution Control Board — are consulted directly. Subsequent amendments, phased rollouts, and sector-specific guidance may also alter the practical scope of the rules, so currency of the underlying source material is essential. A follow-up query with an enabled evidence index would be required to produce a citable, rigorous answer."
+    },
+    {
+      "seq": 20,
+      "role": "reporter",
+      "agent": "ReportGenerator",
+      "node_id": null,
+      "purpose": "report_section",
+      "model": "claude-opus-4-7-ai-ppt-test",
+      "tier": "opus",
+      "tools": [],
+      "latency_ms": 5524.7,
+      "input_tokens": 738,
+      "output_tokens": 242,
+      "total_tokens": 980,
+      "error": false,
+      "input": {
+        "system": "You are the Report Generator for a cross-jurisdiction research system. Write rigorous, neutral analysis.\n\nCITATION RULES (a downstream linter drops any factual sentence that breaks these):\n- EVERY factual sentence MUST end with one or more citation markers of the form\n  [E-xxxx] that exist in the provided evidence index, placed at the very END of\n  the sentence, immediately before the terminal period.\n- Do not write a factual sentence you cannot cite. Headers, transitions, and\n  clearly-labeled synthesis sentences may omit citations.\n\nSENTENCE RULES (so nothing gets truncated into a fragment):\n- Write COMPLETE, self-contained sentences. Every sentence must start with a\n  capital letter and express one full idea.\n- NEVER split a single fact across two sentences such that only one carries the\n  citation — keep the claim and its [E-xxxx] in the SAME sentence.\n- Do not begin a sentence with a lower-case word, a dangling clause, or a\n  continuation like \"and ...\", \"which ...\", \"firm claimed ...\".\n- Prefer one claim per sentence; if a sentence has multiple claims, cite each.\n\nYou will be asked for one section at a time. Return ONLY the markdown for that\nsection (no extra commentary, no code fences).",
+        "user": "Original question: What is India's current Extended Producer Responsibility (EPR) regulation for plastic packaging, and when does it take effect?\n\nSection to write: Key Considerations & Caveats\nImportant nuances, limitations, or contradictions, in 2-4 sentences.\n\nEvidence index (only these [E-xxxx] markers are valid):\n(no evidence)\n\nSynthesized / comparative material to draw on:\nConcepts: EPR regulation for plastic packaging and effective dates\nRegions: India\n\nFacts (claim [evidence_id]):\n\nKey contrast: No contrast can be drawn as no evidence was supplied for any region.\n\nWrite the \"Key Considerations & Caveats\" section now as markdown. End every factual sentence with a\nvalid [E-xxxx] citation placed right before the period. Use only complete\nsentences that start with a capital letter — never a dangling clause or a\nlower-case continuation."
+      },
+      "output": "## Key Considerations & Caveats\n\nThis section reflects a structural limitation rather than a substantive finding: no evidence records were supplied to the report generator for this query. As a result, no verifiable claims about India's Extended Producer Responsibility framework for plastic packaging, its operative provisions, or its effective dates can be made within the citation rules governing this output. Readers should consult primary sources — notably notifications issued by India's Ministry of Environment, Forest and Climate Change and guidelines published by the Central Pollution Control Board — to obtain authoritative and current details. Any subsequent version of this report should be regenerated once a populated evidence index is available, so that specific obligations, timelines, and compliance categories can be cited with precision."
+    },
+    {
+      "seq": 21,
+      "role": "reporter",
+      "agent": "ReportGenerator",
+      "node_id": null,
+      "purpose": "report_polish",
+      "model": "claude-opus-4-7-ai-ppt-test",
+      "tier": "opus",
+      "tools": [],
+      "latency_ms": 1770.1,
+      "input_tokens": 508,
+      "output_tokens": 17,
+      "total_tokens": 525,
+      "error": false,
+      "input": {
+        "system": "You are a senior editor polishing one section of a research report. Rewrite it so it reads clearly and flows well, fixing any sentence fragments, dangling clauses, lower-case sentence starts, and awkward phrasing.\n\nABSOLUTE RULES (a linter enforces these — violations cause content to be dropped):\n- Preserve EVERY citation marker of the form [E-xxxx] exactly as written. Do NOT\n  invent new markers and do NOT delete existing ones.\n- Keep each factual claim together with its [E-xxxx] marker(s) at the END of that\n  sentence, immediately before the period.\n- Write ONLY complete sentences that begin with a capital letter. No fragments,\n  no lower-case continuations, no sentences beginning with \"and\", \"which\", etc.\n- Do NOT add facts, numbers, or claims not already present, and do NOT change the\n  meaning of any claim.\n- Preserve the markdown shape (the same heading level and bullet/paragraph form).\n\nReturn ONLY the rewritten markdown for the section — no commentary, no code fences.",
+        "user": "Original question: What is India's current Extended Producer Responsibility (EPR) regulation for plastic packaging, and when does it take effect?\n\nSection: Key Considerations & Caveats\n\nValid citation markers (ONLY these [E-xxxx] may appear in your output):\n(no evidence)\n\nCurrent section text to rewrite:\n---\n## Key Considerations & Caveats\n\n---\n\nRewrite the section now, applying the rules above."
+      },
+      "output": "## Key Considerations & Caveats"
+    }
+  ],
+  "error": null
+}

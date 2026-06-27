@@ -1,0 +1,23 @@
+[
+  {
+    "evidence_id": "E-7a274c",
+    "claim": "3D printing of solid-state batteries can stack more battery layers in the same space, boosting capacity compared to batteries made by traditional manufacturing processes.",
+    "confidence": 0.6,
+    "status": "insufficient_evidence",
+    "reason": "status=insufficient_evidence"
+  },
+  {
+    "evidence_id": "E-ab5b01",
+    "claim": "Lithium-ion batteries are sensitive to temperature and require a battery thermal management system (BTMS) to secure performance and safety.",
+    "confidence": 0.35,
+    "status": "confirmed",
+    "reason": "confidence 0.35 < 0.5"
+  },
+  {
+    "evidence_id": "E-c6ae48",
+    "claim": "Solid-state batteries are extensively utilized in EVs and portable electronics across industries such as medical, fitness, and consumer goods.",
+    "confidence": 0.6,
+    "status": "insufficient_evidence",
+    "reason": "status=insufficient_evidence"
+  }
+]

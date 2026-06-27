@@ -1,0 +1,52 @@
+{
+  "question_number": 2,
+  "question": "What is the EU's current battery recycling regulation and when does it take effect?",
+  "overall_score_0_100": 96.5,
+  "rubric_scores_1_5": {
+    "decomposition_quality": 5,
+    "retrieval_efficiency": 5,
+    "summarization_quality": 4,
+    "answer_quality": 5,
+    "groundedness": 5,
+    "format_appropriateness": 5,
+    "efficiency_time_cost_0_5": 4.76
+  },
+  "hallucination_rate": 0.0,
+  "hallucinated_claims": [],
+  "deterministic_metrics": {
+    "wall_clock_s": 166.4,
+    "summed_latency_ms": 139831.8,
+    "total_tokens": 31609,
+    "input_tokens": 24577,
+    "output_tokens": 7032,
+    "agent_calls": 19,
+    "node_count": 1,
+    "regions": [
+      "EU"
+    ],
+    "concepts": [
+      "EU battery recycling regulation and effective dates"
+    ],
+    "ambiguous": false,
+    "output_format": "direct",
+    "reference_count": 2,
+    "unique_fetched_urls": 6,
+    "fetched_url_node_pairs": 6,
+    "duplicate_fetch_ratio": 0.0,
+    "pruner_kept_markers": 0,
+    "pruner_dropped_markers": 1,
+    "ungrounded_reference_urls": [],
+    "citation_density": 0.95,
+    "run_error": null,
+    "has_comparison_table": false
+  },
+  "rationales": {
+    "decomposition_quality": "Single node for a narrow factual question — appropriate, no over-splitting.",
+    "retrieval_efficiency": "Zero duplicate fetches, 6 unique URLs, reasonable for the scope.",
+    "summarization_quality": "Combines core regulation facts with relevant context on recycling/black mass; minor tangent on China imports but framed as caveat.",
+    "answer_quality": "Directly answers regulation name, entry into force, and phased dates with appropriate detail.",
+    "groundedness": "All claims tie back to the two cited sources in the digest; no fabrication detected.",
+    "format_appropriateness": "Direct answer format with clear structure, appropriate for a narrow factual question; no table needed."
+  },
+  "judge_error": null
+}

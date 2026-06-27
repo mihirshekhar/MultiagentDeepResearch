@@ -1,0 +1,327 @@
+{
+  "suite_average_0_100": 74.9,
+  "questions_scored": 6,
+  "per_question": [
+    {
+      "question_number": 1,
+      "question": "Compare the environmental impact and regulatory landscape of vertical farming vs. traditional agriculture across the Netherlands, India, and Brazil.",
+      "overall_score_0_100": 76.0,
+      "rubric_scores_1_5": {
+        "decomposition_quality": 5,
+        "retrieval_efficiency": 4,
+        "summarization_quality": 4,
+        "answer_quality": 3,
+        "groundedness": 4,
+        "format_appropriateness": 4,
+        "efficiency_time_cost_0_5": 2.89
+      },
+      "hallucination_rate": 0.08,
+      "hallucinated_claims": [
+        "Closed-loop vertical farming systems can recycle up to 98 percent of the water they use",
+        "grocery e-commerce in India, projected to expand 55 percent to $10.5 billion by 2023"
+      ],
+      "deterministic_metrics": {
+        "wall_clock_s": 476.5,
+        "summed_latency_ms": 1458110.9,
+        "total_tokens": 112762,
+        "input_tokens": 88717,
+        "output_tokens": 24045,
+        "agent_calls": 65,
+        "node_count": 6,
+        "regions": [
+          "Netherlands",
+          "India",
+          "Brazil"
+        ],
+        "concepts": [
+          "Environmental impact",
+          "Regulatory landscape"
+        ],
+        "ambiguous": false,
+        "output_format": "comparison",
+        "reference_count": 5,
+        "unique_fetched_urls": 36,
+        "fetched_url_node_pairs": 36,
+        "duplicate_fetch_ratio": 0.0,
+        "pruner_kept_markers": 0,
+        "pruner_dropped_markers": 15,
+        "ungrounded_reference_urls": [],
+        "citation_density": 0.92,
+        "run_error": null,
+        "has_comparison_table": true
+      },
+      "rationales": {
+        "decomposition_quality": "6 nodes = 2 concepts x 3 regions, matching the comparison structure exactly.",
+        "retrieval_efficiency": "Duplicate fetch ratio is 0.0 with 36 unique URLs across 6 nodes; reasonable, though many fetched sources were tangential/low-quality.",
+        "summarization_quality": "Synthesizes across sources coherently and surfaces the key contrast (Dutch/Brazilian high-tech vs Indian low-input), though it papers over gaps for NL and Brazil regulation.",
+        "answer_quality": "Addresses environmental impact reasonably, but regulatory landscape coverage is severely thin for Netherlands and Brazil (explicitly acknowledged as no evidence), leaving the comparison incomplete.",
+        "groundedness": "Most claims map to cited evidence; the report honestly notes missing evidence for NL/Brazil regulation. Some claims (e.g., 98% water recycling, Indo-Dutch action plan specifics) cannot be independently verified from digest titles but appear sourced.",
+        "format_appropriateness": "Includes comparison table, executive summary, and clear structure; table has two 'no evidence' cells, which is honest but reduces utility."
+      },
+      "judge_error": null
+    },
+    {
+      "question_number": 2,
+      "question": "Compare the environmental impact and regulatory landscape of green hydrogen vs. natural gas for industrial heating across Australia, Japan, and South Korea.",
+      "overall_score_0_100": 69.2,
+      "rubric_scores_1_5": {
+        "decomposition_quality": 5,
+        "retrieval_efficiency": 4,
+        "summarization_quality": 3,
+        "answer_quality": 2,
+        "groundedness": 4,
+        "format_appropriateness": 4,
+        "efficiency_time_cost_0_5": 3.18
+      },
+      "hallucination_rate": 0.056,
+      "hallucinated_claims": [
+        "Comparison Table assigns generic green/grey/blue hydrogen environmental claims specifically to Australia, though the source [1] is not Australia-specific."
+      ],
+      "deterministic_metrics": {
+        "wall_clock_s": 460.4,
+        "summed_latency_ms": 1444772.3,
+        "total_tokens": 86571,
+        "input_tokens": 66597,
+        "output_tokens": 19974,
+        "agent_calls": 64,
+        "node_count": 6,
+        "regions": [
+          "Australia",
+          "Japan",
+          "South Korea"
+        ],
+        "concepts": [
+          "Environmental impact",
+          "Regulatory landscape"
+        ],
+        "ambiguous": false,
+        "output_format": "comparison",
+        "reference_count": 2,
+        "unique_fetched_urls": 31,
+        "fetched_url_node_pairs": 32,
+        "duplicate_fetch_ratio": 0.031,
+        "pruner_kept_markers": 0,
+        "pruner_dropped_markers": 6,
+        "ungrounded_reference_urls": [],
+        "citation_density": 0.909,
+        "run_error": null,
+        "has_comparison_table": true
+      },
+      "rationales": {
+        "decomposition_quality": "6 nodes = 2 concepts x 3 regions, exactly right for this comparison question.",
+        "retrieval_efficiency": "Low duplicate-fetch ratio (0.031) across 31 unique URLs, but most fetched sources were off-topic and only 2 made it to references.",
+        "summarization_quality": "Information is coherently combined and honest about asymmetry, but very thin — only two sources synthesized, and the report repeatedly restates the same points.",
+        "answer_quality": "Question asks comparison across 3 countries on 2 dimensions; report only substantively covers South Korea regulation and generic H2 chemistry, leaving 4 of 6 cells as 'no evidence'.",
+        "groundedness": "Claims are tied to the two cited sources; mislabeling environmental evidence as 'Australia' in the table is a minor mapping error but not fabrication. Graceful 'no evidence' handling is appropriate.",
+        "format_appropriateness": "Comparison table present with proper structure, but most cells are empty placeholders, weakening the comparison utility."
+      },
+      "judge_error": null
+    },
+    {
+      "question_number": 3,
+      "question": "What is Japan's current regulation on hydrogen refueling station safety standards, and when does it take effect?",
+      "overall_score_0_100": 79.6,
+      "rubric_scores_1_5": {
+        "decomposition_quality": 5,
+        "retrieval_efficiency": 4,
+        "summarization_quality": 4,
+        "answer_quality": 3,
+        "groundedness": 5,
+        "format_appropriateness": 4,
+        "efficiency_time_cost_0_5": 2.5
+      },
+      "hallucination_rate": 0.0,
+      "hallucinated_claims": [],
+      "deterministic_metrics": {
+        "wall_clock_s": 819.5,
+        "summed_latency_ms": 804147.1,
+        "total_tokens": 25414,
+        "input_tokens": 20443,
+        "output_tokens": 4971,
+        "agent_calls": 20,
+        "node_count": 1,
+        "regions": [
+          "Japan"
+        ],
+        "concepts": [
+          "Hydrogen refueling station safety standards and effective dates"
+        ],
+        "ambiguous": false,
+        "output_format": "direct",
+        "reference_count": 1,
+        "unique_fetched_urls": 6,
+        "fetched_url_node_pairs": 6,
+        "duplicate_fetch_ratio": 0.0,
+        "pruner_kept_markers": 0,
+        "pruner_dropped_markers": 1,
+        "ungrounded_reference_urls": [],
+        "citation_density": 0.867,
+        "run_error": null,
+        "has_comparison_table": true
+      },
+      "rationales": {
+        "decomposition_quality": "Single node for a narrow factual question is appropriate.",
+        "retrieval_efficiency": "6 unique URLs, 0 duplicates; only one was actually useful but no redundancy.",
+        "summarization_quality": "Coherently synthesizes the one relevant source; acknowledges limits of evidence.",
+        "answer_quality": "Answers based on outdated 2012 evidence; does not cover current regulations, but transparently notes this limitation.",
+        "groundedness": "All claims trace to the Japan for Sustainability source; report honestly states absence of more recent data.",
+        "format_appropriateness": "Direct format with clear caveats; appropriate for narrow factual question."
+      },
+      "judge_error": null
+    },
+    {
+      "question_number": 4,
+      "question": "What is India's current Extended Producer Responsibility (EPR) regulation for plastic packaging, and when does it take effect?",
+      "overall_score_0_100": 72.8,
+      "rubric_scores_1_5": {
+        "decomposition_quality": 5,
+        "retrieval_efficiency": 3,
+        "summarization_quality": 3,
+        "answer_quality": 2,
+        "groundedness": 5,
+        "format_appropriateness": 3,
+        "efficiency_time_cost_0_5": 4.62
+      },
+      "hallucination_rate": 0.0,
+      "hallucinated_claims": [],
+      "deterministic_metrics": {
+        "wall_clock_s": 192.6,
+        "summed_latency_ms": 145187.3,
+        "total_tokens": 14141,
+        "input_tokens": 11486,
+        "output_tokens": 2655,
+        "agent_calls": 21,
+        "node_count": 1,
+        "regions": [
+          "India"
+        ],
+        "concepts": [
+          "EPR regulation for plastic packaging and effective dates"
+        ],
+        "ambiguous": false,
+        "output_format": "direct",
+        "reference_count": 0,
+        "unique_fetched_urls": 3,
+        "fetched_url_node_pairs": 3,
+        "duplicate_fetch_ratio": 0.0,
+        "pruner_kept_markers": 0,
+        "pruner_dropped_markers": 1,
+        "ungrounded_reference_urls": [],
+        "citation_density": 0.0,
+        "run_error": null,
+        "has_comparison_table": true
+      },
+      "rationales": {
+        "decomposition_quality": "Single node for a narrow factual question — correct.",
+        "retrieval_efficiency": "No duplicate fetches but 3 fetched URLs were all irrelevant to the question, so retrieval was wasteful in relevance terms.",
+        "summarization_quality": "Nothing to summarize; system honestly reports no usable evidence.",
+        "answer_quality": "Does not answer the question; user gets no substantive information about the Plastic Waste Management Rules/EPR guidelines.",
+        "groundedness": "No fabricated claims; graceful degradation by stating evidence was insufficient.",
+        "format_appropriateness": "Direct format is appropriate, but report is essentially empty; no scope/assumption refinement attempted."
+      },
+      "judge_error": null
+    },
+    {
+      "question_number": 5,
+      "question": "Is vertical farming actually sustainable?",
+      "overall_score_0_100": 81.7,
+      "rubric_scores_1_5": {
+        "decomposition_quality": 5,
+        "retrieval_efficiency": 5,
+        "summarization_quality": 4,
+        "answer_quality": 3,
+        "groundedness": 4,
+        "format_appropriateness": 4,
+        "efficiency_time_cost_0_5": 4.76
+      },
+      "hallucination_rate": 0.125,
+      "hallucinated_claims": [
+        "vertical farming methods such as hydroponics, aeroponics, and aquaponics have become more efficient and affordable for urban food production than traditional farming approaches"
+      ],
+      "deterministic_metrics": {
+        "wall_clock_s": 166.2,
+        "summed_latency_ms": 139285.3,
+        "total_tokens": 24577,
+        "input_tokens": 19260,
+        "output_tokens": 5317,
+        "agent_calls": 18,
+        "node_count": 1,
+        "regions": [],
+        "concepts": [
+          "Whether vertical farming is actually sustainable"
+        ],
+        "ambiguous": true,
+        "output_format": "direct",
+        "reference_count": 2,
+        "unique_fetched_urls": 4,
+        "fetched_url_node_pairs": 4,
+        "duplicate_fetch_ratio": 0.0,
+        "pruner_kept_markers": 0,
+        "pruner_dropped_markers": 1,
+        "ungrounded_reference_urls": [],
+        "citation_density": 0.833,
+        "run_error": null,
+        "has_comparison_table": true
+      },
+      "rationales": {
+        "decomposition_quality": "Single node for an ambiguous open-ended question is appropriate; scope/assumptions explicitly stated.",
+        "retrieval_efficiency": "Zero duplicate fetch ratio across 4 unique URLs; efficient retrieval.",
+        "summarization_quality": "Combines two sources coherently, surfaces limits/caveats; minor repetition between sections.",
+        "answer_quality": "Addresses the question but evidence is thin on the stated sustainability dimensions (energy, water, carbon, economics); answer leans heavily on Singapore case and urban-ag generality rather than substantive sustainability assessment.",
+        "groundedness": "Most claims map to evidence; 'more efficient and affordable' framing is somewhat stronger than digest supports, and the report includes a comparison table claim per metrics but no table is visible in text shown.",
+        "format_appropriateness": "Includes scope/assumptions for ambiguous question; direct format suitable. Metric indicates table present, format mostly appropriate."
+      },
+      "judge_error": null
+    },
+    {
+      "question_number": 6,
+      "question": "Is nuclear power actually safe?",
+      "overall_score_0_100": 70.2,
+      "rubric_scores_1_5": {
+        "decomposition_quality": 5,
+        "retrieval_efficiency": 3,
+        "summarization_quality": 3,
+        "answer_quality": 2,
+        "groundedness": 5,
+        "format_appropriateness": 4,
+        "efficiency_time_cost_0_5": 2.5
+      },
+      "hallucination_rate": 0.0,
+      "hallucinated_claims": [],
+      "deterministic_metrics": {
+        "wall_clock_s": 808.9,
+        "summed_latency_ms": 789292.5,
+        "total_tokens": 11528,
+        "input_tokens": 9028,
+        "output_tokens": 2500,
+        "agent_calls": 21,
+        "node_count": 1,
+        "regions": [],
+        "concepts": [
+          "Whether nuclear power is actually safe"
+        ],
+        "ambiguous": true,
+        "output_format": "direct",
+        "reference_count": 0,
+        "unique_fetched_urls": 6,
+        "fetched_url_node_pairs": 6,
+        "duplicate_fetch_ratio": 0.0,
+        "pruner_kept_markers": 0,
+        "pruner_dropped_markers": 1,
+        "ungrounded_reference_urls": [],
+        "citation_density": 0.0,
+        "run_error": null,
+        "has_comparison_table": true
+      },
+      "rationales": {
+        "decomposition_quality": "Single node for an ambiguous/broad question is appropriate; no over-splitting.",
+        "retrieval_efficiency": "6 unique URLs fetched with 0 duplicates, but none made it into the report — efficiency neutral.",
+        "summarization_quality": "Evidence digest had 6 sources but the report synthesized none of them, claiming no evidence — missed opportunity to combine sources.",
+        "answer_quality": "Does not actually answer the question; punts to 'limited evidence' despite 6 sources being available.",
+        "groundedness": "No factual claims made beyond scope-setting; honest graceful degradation, no hallucination.",
+        "format_appropriateness": "States scope and assumptions clearly as expected for ambiguous question; stays tight."
+      },
+      "judge_error": null
+    }
+  ]
+}

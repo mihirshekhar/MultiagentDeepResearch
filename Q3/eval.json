@@ -1,0 +1,50 @@
+{
+  "question_number": 3,
+  "question": "Are solid-state batteries actually better?",
+  "overall_score_0_100": 86.0,
+  "rubric_scores_1_5": {
+    "decomposition_quality": 5,
+    "retrieval_efficiency": 5,
+    "summarization_quality": 4,
+    "answer_quality": 4,
+    "groundedness": 4,
+    "format_appropriateness": 4,
+    "efficiency_time_cost_0_5": 4.68
+  },
+  "hallucination_rate": 0.0,
+  "hallucinated_claims": [],
+  "deterministic_metrics": {
+    "wall_clock_s": 181.2,
+    "summed_latency_ms": 165304.7,
+    "total_tokens": 29753,
+    "input_tokens": 23887,
+    "output_tokens": 5866,
+    "agent_calls": 19,
+    "node_count": 1,
+    "regions": [],
+    "concepts": [
+      "Whether solid-state batteries are better than lithium-ion batteries"
+    ],
+    "ambiguous": true,
+    "output_format": "direct",
+    "reference_count": 2,
+    "unique_fetched_urls": 8,
+    "fetched_url_node_pairs": 8,
+    "duplicate_fetch_ratio": 0.0,
+    "pruner_kept_markers": 0,
+    "pruner_dropped_markers": 1,
+    "ungrounded_reference_urls": [],
+    "citation_density": 0.882,
+    "run_error": null,
+    "has_comparison_table": false
+  },
+  "rationales": {
+    "decomposition_quality": "Ambiguous question handled with 1 node and explicit scope — correct.",
+    "retrieval_efficiency": "8 unique URLs, zero duplicate fetches.",
+    "summarization_quality": "Combines evidence coherently and surfaces the 'potential vs realized' tension; some redundancy across bullets.",
+    "answer_quality": "Directly addresses the question with a balanced verdict, though dimensions like cost, lifespan, and charging speed are not concretely quantified.",
+    "groundedness": "Claims mostly trace to the two cited market/comparison sources; however these are weak sources for technical claims and the report leans heavily on them without surfacing uncertainty about source quality.",
+    "format_appropriateness": "States scope/assumptions appropriately for ambiguous question; no comparison table but format is suitable. Could have used a small table given the multi-dimensional framing."
+  },
+  "judge_error": null
+}

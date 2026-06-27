@@ -1,0 +1,55 @@
+{
+  "question_number": 1,
+  "question": "Compare the environmental impact and regulatory landscape of lithium-ion vs. solid-state batteries for EVs across the US, EU, and China.",
+  "overall_score_0_100": 70.6,
+  "rubric_scores_1_5": {
+    "decomposition_quality": 4,
+    "retrieval_efficiency": 4,
+    "summarization_quality": 4,
+    "answer_quality": 3,
+    "groundedness": 4,
+    "format_appropriateness": 2,
+    "efficiency_time_cost_0_5": 3.08
+  },
+  "hallucination_rate": 0.0,
+  "hallucinated_claims": [],
+  "deterministic_metrics": {
+    "wall_clock_s": 454.7,
+    "summed_latency_ms": 1419596.8,
+    "total_tokens": 102126,
+    "input_tokens": 76889,
+    "output_tokens": 25237,
+    "agent_calls": 63,
+    "node_count": 6,
+    "regions": [
+      "US",
+      "EU",
+      "China"
+    ],
+    "concepts": [
+      "Environmental impact",
+      "Regulatory landscape"
+    ],
+    "ambiguous": false,
+    "output_format": "comparison",
+    "reference_count": 7,
+    "unique_fetched_urls": 22,
+    "fetched_url_node_pairs": 22,
+    "duplicate_fetch_ratio": 0.0,
+    "pruner_kept_markers": 0,
+    "pruner_dropped_markers": 6,
+    "ungrounded_reference_urls": [],
+    "citation_density": 0.918,
+    "run_error": null,
+    "has_comparison_table": true
+  },
+  "rationales": {
+    "decomposition_quality": "6 nodes aligns reasonably with 2 concepts x 3 regions, though slightly under-decomposed for full matrix coverage.",
+    "retrieval_efficiency": "Zero duplicate fetch ratio and 22 unique URLs across 63 agent calls is reasonable, though many sources were tangential.",
+    "summarization_quality": "Information from multiple sources is combined coherently with clear contrast framing; surfaces LCA uncertainty rather than glossing over it.",
+    "answer_quality": "Addresses EU well but provides almost no substantive content on China and limited US regulatory content; the comparison is asymmetric and incomplete.",
+    "groundedness": "Most claims tie to cited evidence; the 40-50% range and 62.9% figures are attributed to sources in the digest. Minor concern about whether the EEIO 100-fold figure precisely matches the cited source.",
+    "format_appropriateness": "Comparison table is truncated mid-sentence and incomplete — a critical defect for a comparison question requiring a full table."
+  },
+  "judge_error": null
+}

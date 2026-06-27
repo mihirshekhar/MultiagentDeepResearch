@@ -1,0 +1,60 @@
+{
+  "query": "Is nuclear power actually safe?",
+  "concepts": [
+    "Whether nuclear power is actually safe"
+  ],
+  "regions": [
+    "Global"
+  ],
+  "output_format": "direct",
+  "audiences": [],
+  "section_order": [
+    "Scope & Assumptions",
+    "Direct Answer",
+    "Key Evidence",
+    "Key Considerations & Caveats"
+  ],
+  "sections": {
+    "Direct Answer": "## Direct Answer\n\nNuclear power is relatively safe under normal operation and avoids the air pollution and climate harms associated with fossil fuel combustion [E-26a874], but it carries a low-probability, high-consequence risk profile that complicates any simple verdict. Regulators classify worst-case failures such as a double-ended guillotine pipe break as extremely unlikely [E-3955fc], yet the Fukushima Daiichi disaster demonstrated that such \"extremely unlikely\" events can in fact occur [E-bc2f63], and severe scenarios like a loss-of-coolant accident can escalate to core meltdown [E-0e9914]. Ongoing reassessments of seismic vulnerability at U.S. plants further suggest that prior safety margins may have been underestimated [E-0a8e6a]. On balance, the evidence supports a qualified verdict: nuclear power is statistically safe by conventional risk metrics, but it retains tail risks of catastrophic, socially salient accidents that keep its overall safety contested [E-dca587].",
+    "Key Evidence": "## Key Evidence\n\n- Nuclear power avoids a wide range of environmental harms associated with fossil fuel combustion, including global warming, acid rain, and air pollution that kills tens of thousands of Americans annually [E-26a874].\n- One of the most severe operating conditions a nuclear reactor can face is a loss-of-coolant accident (LOCA), which can progress to a reactor core meltdown [E-0e9914].\n- The U.S. Nuclear Regulatory Commission classifies a double-ended guillotine break (DEGB), a worst-case pipe rupture scenario, as an extremely unlikely event at nuclear power plants [E-3955fc].\n- The magnitude 9.0 earthquake and tsunami at Fukushima Daiichi demonstrated that even events deemed extremely unlikely, such as a double-ended guillotine break, can occur in practice [E-bc2f63].\n- The Fukushima Daiichi disaster focused regulatory and public attention on the adequacy of seismic criteria used in siting and designing commercial nuclear plants [E-6b70e7].\n- Members of Congress have questioned whether U.S. nuclear plants are more vulnerable to seismic threats than previously assessed, prompting NRC reassessment of seismic risks at certain sites [E-0a8e6a].\n- Radionuclide dispersion following nuclear plant accidents varies significantly in space and time, as shown through ensemble atmospheric modeling studies [E-499b4d].\n- F-N (Farmer) diagrams are used to evaluate the tolerability of risk from technologies including nuclear power, comparing historical accident data and quantitative risk analyses against societal risk criteria [E-274088].\n- High-fatality nuclear accidents tend to be more socially sensitive and attract more media attention than an equivalent number of deaths spread across many smaller accidents, shaping public perception of nuclear safety [E-dca587].",
+    "Key Considerations & Caveats": "## Key Considerations & Caveats\n\nProbabilistic safety assessments classify worst-case failures such as a double-ended guillotine pipe break as extremely unlikely, yet Fukushima Daiichi demonstrated that such events can in fact occur at operating plants [E-3955fc][E-bc2f63]. Public perception of nuclear safety is also shaped by the disproportionate social and media salience of rare high-fatality accidents relative to equivalent fatalities spread across many smaller incidents [E-dca587]. Ongoing NRC reassessments of seismic risk at certain U.S. sites indicate that baseline assumptions about plant vulnerability are not static and remain subject to revision [E-0a8e6a]. Finally, the spatiotemporal pattern of radionuclide dispersion following an accident varies substantially with meteorological conditions, complicating any single summary judgment about consequence severity [E-499b4d].",
+    "Scope & Assumptions": "_This question is open-ended, so rather than asking back, the system set an explicit scope to answer it:_\n\n- Compared against other major electricity generation sources (coal, natural gas, renewables)\n- 'Safe' judged on fatalities per unit of energy produced, radiation exposure, accident frequency, and long-term waste risks\n- Covers both routine operations and major accident scenarios (Chernobyl, Fukushima, Three Mile Island)\n- Global scope; no specific jurisdiction specified\n- Goal: A good answer must assess nuclear power's safety record quantitatively and qualitatively relative to other energy sources, addressing both operational risks and public perception."
+  },
+  "comparison_table_markdown": "",
+  "key_contrast": "",
+  "references": [
+    {
+      "n": 1,
+      "evidence_id": "E-26a874",
+      "title": "Bernard Cohen : The Nuclear Power Advantage",
+      "url": "https://www.ecolo.org/documents/documents_in_english/nuclear_advantage_Cohen.en.htm",
+      "claim": "Nuclear power avoids the wide variety of environmental problems arising from burning fossil fuels, including global warming, acid rain, and air pollution that kills tens of thousands of Americans every year.",
+      "confidence": 0.725
+    },
+    {
+      "n": 2,
+      "evidence_id": "E-3955fc",
+      "title": "Nuclear Power Plant Design and Seismic Safety Considerations - EveryCRSReport.com",
+      "url": "https://www.everycrsreport.com/reports/R41805.html",
+      "claim": "The NRC considers a double-ended guillotine break (DEGB) \u2014 a worst-case pipe rupture scenario \u2014 to be an extremely unlikely event at nuclear power plants.",
+      "confidence": 0.6
+    },
+    {
+      "n": 3,
+      "evidence_id": "E-dca587",
+      "title": "Farmer\u2019s diagram, or F-N curve: Representing society\u2019s degree of catastrophe aversion",
+      "url": "https://risk-engineering.org/concept/Farmer-diagram",
+      "claim": "High-fatality nuclear accidents are typically more socially sensitive and receive more media attention than the same number of deaths spread out over many smaller accidents, affecting public perception of nuclear safety.",
+      "confidence": 0.575
+    },
+    {
+      "n": 4,
+      "evidence_id": "E-499b4d",
+      "title": "ACP - Spatiotemporal variation of radionuclide dispersion from nuclear power plant accidents using FLEXPART mini-ensemble modeling",
+      "url": "https://acp.copernicus.org/articles/23/7719/2023/",
+      "claim": "Radionuclide dispersion from nuclear power plant accidents can vary significantly in spatiotemporal patterns, as studied through ensemble atmospheric modeling.",
+      "confidence": 0.75
+    }
+  ],
+  "dropped_unsupported_sentences": []
+}
